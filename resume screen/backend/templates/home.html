@@ -1,0 +1,2757 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuralHire AI — Smart Hiring</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <script type="text/javascript"
+        src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #f8faff;
+            --bg2: #eef2ff;
+            --surface: #ffffff;
+            --border: #e2e8f5;
+            --primary: #4f6ef7;
+            --primary-dark: #3a56e0;
+            --primary-glow: rgba(79, 110, 247, 0.15);
+            --secondary: #7c3aed;
+            --text: #1a1f36;
+            --muted: #64748b;
+            --card-bg: #ffffff;
+            --font: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --shadow: 0 2px 16px rgba(79, 110, 247, 0.08);
+            --shadow-md: 0 8px 32px rgba(79, 110, 247, 0.12);
+            --shadow-lg: 0 16px 56px rgba(79, 110, 247, 0.15);
+            --tr: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b0f1a;
+            --bg2: #111827;
+            --surface: #151d2e;
+            --border: #1f2d45;
+            --primary: #6b85ff;
+            --primary-dark: #5570f5;
+            --primary-glow: rgba(107, 133, 255, 0.2);
+            --secondary: #9d5cf5;
+            --text: #e2e8f0;
+            --muted: #8a9bb8;
+            --card-bg: #1a2540;
+            --shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 16px 56px rgba(0, 0, 0, 0.4);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            perspective: 1200px;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: var(--font-body);
+            color: var(--text);
+            transition: background 0.3s, color 0.3s;
+            overflow-x: hidden;
+            /* removed transform-style: preserve-3d to fix position:fixed bugs */
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2.5rem;
+            background: rgba(248, 250, 255, 0.88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--tr);
+        }
+
+        [data-theme="dark"] .navbar {
+            background: rgba(11, 15, 26, 0.92);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+        }
+
+        .nav-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .nav-name {
+            font-family: var(--font);
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .nav-link {
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--muted);
+            transition: var(--tr);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: var(--bg2);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        /* Google Translate Widget Overrides */
+        #google_translate_element {
+            margin-right: 0.5rem;
+        }
+
+        .goog-te-combo {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.78rem;
+            padding: 0.38rem 0.65rem;
+            border-radius: 8px;
+            outline: none;
+            cursor: pointer;
+            transition: var(--tr);
+            font-family: var(--font-body);
+        }
+
+        .goog-te-combo:hover {
+            border-color: var(--primary);
+        }
+
+        .goog-logo-link,
+        .goog-te-gadget span {
+            display: none !important;
+        }
+
+        .goog-te-gadget {
+            color: transparent !important;
+            font-size: 0 !important;
+        }
+
+        .theme-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: var(--tr);
+        }
+
+        .theme-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-nav-login {
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            border: 1.5px solid var(--border);
+            transition: var(--tr);
+        }
+
+        .btn-nav-login:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-nav-register {
+            padding: 0.45rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            text-decoration: none;
+            transition: var(--tr);
+            box-shadow: 0 2px 10px var(--primary-glow);
+        }
+
+        .btn-nav-register:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px var(--primary-glow);
+            color: white;
+        }
+
+        /* User pill when logged in */
+        .nav-user-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.3rem 0.85rem 0.3rem 0.45rem;
+            border-radius: 50px;
+            background: rgba(79, 110, 247, 0.08);
+            border: 1px solid rgba(79, 110, 247, 0.2);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .nav-user-av {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        .btn-nav-logout {
+            padding: 0.42rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: var(--tr);
+        }
+
+        .btn-nav-logout:hover {
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2.5rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(79, 110, 247, 0.07) 0%, transparent 70%);
+        }
+
+        [data-theme="dark"] .hero-bg {
+            background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(107, 133, 255, 0.09) 0%, transparent 70%);
+        }
+
+        .hero-dots {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, var(--border) 1.5px, transparent 1.5px);
+            background-size: 32px 32px;
+            opacity: 0.6;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 0.35rem 1rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .hero-label-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.4);
+                opacity: 0.6;
+            }
+        }
+
+        .hero-title {
+            font-family: var(--font);
+            font-size: clamp(2.4rem, 4vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 1.2rem;
+            animation: fadeUp 0.7s 0.1s ease both;
+        }
+
+        .hero-title .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            max-width: 480px;
+            animation: fadeUp 0.7s 0.2s ease both;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeUp 0.7s 0.3s ease both;
+        }
+
+        .btn-primary-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            font-family: var(--font);
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: var(--tr);
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .btn-primary-hero:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--primary-glow);
+            color: white;
+        }
+
+        .btn-secondary-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.6rem;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: var(--tr);
+            background: var(--surface);
+        }
+
+        .btn-secondary-hero:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--bg2);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+            animation: fadeUp 0.7s 0.4s ease both;
+        }
+
+        .hero-stat .value {
+            font-family: var(--font);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .hero-stat .label {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 0.1rem;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HERO VISUAL */
+        .hero-visual {
+            position: relative;
+            height: 520px;
+            animation: fadeUp 0.7s 0.2s ease both;
+        }
+
+        .float-resume {
+            position: absolute;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.2rem 1.4rem;
+            box-shadow: var(--shadow-md);
+            transition: background 0.3s, border 0.3s;
+        }
+
+        .fr-main {
+            width: 300px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: floatMain 6s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        @keyframes floatMain {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) translateY(0);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) translateY(-14px);
+            }
+        }
+
+        .fr-main .resume-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .fr-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .fr-name {
+            font-family: var(--font);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .fr-role {
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .fr-line {
+            height: 7px;
+            border-radius: 4px;
+            background: var(--border);
+            margin-bottom: 6px;
+        }
+
+        .fr-line.accent {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .fr-line.short {
+            width: 50%;
+        }
+
+        .fr-line.med {
+            width: 75%;
+        }
+
+        .fr-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.8rem;
+        }
+
+        .fr-tag {
+            background: var(--bg2);
+            color: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2px 9px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        .score-badge {
+            position: absolute;
+            top: -14px;
+            right: 16px;
+            background: #22c55e;
+            color: white;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+        }
+
+        .fr-small {
+            width: 160px;
+            animation-duration: 7s;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        .fs-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .fs-av {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--bg2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .fs-name {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .fs-role {
+            font-size: 0.62rem;
+            color: var(--muted);
+        }
+
+        .fr-small .score-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+        }
+
+        .fr-small .score-pct {
+            font-family: var(--font);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .fr-small .score-bar {
+            flex: 1;
+            height: 4px;
+            border-radius: 4px;
+            background: var(--border);
+            margin: 0 0.6rem;
+            overflow: hidden;
+        }
+
+        .fr-small .score-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .fr-top-left {
+            top: 10%;
+            left: -5%;
+            z-index: 2;
+            animation-name: floatTL;
+        }
+
+        .fr-top-right {
+            top: 5%;
+            right: 0;
+            z-index: 2;
+            animation-name: floatTR;
+            animation-delay: 2s;
+        }
+
+        .fr-bot-left {
+            bottom: 8%;
+            left: 0%;
+            z-index: 2;
+            animation-name: floatBL;
+            animation-delay: 4s;
+        }
+
+        .fr-bot-right {
+            bottom: 15%;
+            right: -2%;
+            z-index: 2;
+            animation-name: floatBR;
+            animation-delay: 1s;
+        }
+
+        @keyframes floatTL {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-2deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(0deg);
+            }
+        }
+
+        @keyframes floatTR {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(2deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(0deg);
+            }
+        }
+
+        @keyframes floatBL {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(1deg);
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(-1deg);
+            }
+        }
+
+        @keyframes floatBR {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-1deg);
+            }
+
+            50% {
+                transform: translateY(-14px) rotate(1deg);
+            }
+        }
+
+        .ai-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+            animation: dotOrbit 4s linear infinite;
+        }
+
+        @keyframes dotOrbit {
+            0% {
+                top: 20%;
+                left: 50%;
+            }
+
+            25% {
+                top: 50%;
+                left: 80%;
+            }
+
+            50% {
+                top: 80%;
+                left: 50%;
+            }
+
+            75% {
+                top: 50%;
+                left: 20%;
+            }
+
+            100% {
+                top: 20%;
+                left: 50%;
+            }
+        }
+
+        /* FEATURES */
+        section {
+            padding: 5rem 2.5rem;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 0.3rem 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font);
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-sub {
+            font-size: 1rem;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 540px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        /* Feature card POP animation */
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.04);
+            box-shadow: 0 24px 56px rgba(79, 110, 247, 0.2);
+            border-color: rgba(79, 110, 247, 0.3);
+            z-index: 2;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            background: radial-gradient(ellipse at center, var(--primary-glow) 0%, transparent 65%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .feature-card:hover::after {
+            opacity: 1;
+        }
+
+        .feat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover .feat-icon {
+            transform: scale(1.18) rotate(-6deg);
+        }
+
+        .feat-icon.blue {
+            background: rgba(79, 110, 247, 0.1);
+            color: var(--primary);
+        }
+
+        .feat-icon.purple {
+            background: rgba(124, 58, 237, 0.1);
+            color: var(--secondary);
+        }
+
+        .feat-icon.green {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .feat-icon.orange {
+            background: rgba(249, 115, 22, 0.1);
+            color: #f97316;
+        }
+
+        .feat-icon.cyan {
+            background: rgba(6, 182, 212, 0.1);
+            color: #06b6d4;
+        }
+
+        .feat-icon.pink {
+            background: rgba(236, 72, 153, 0.1);
+            color: #ec4899;
+        }
+
+        .feat-title {
+            font-family: var(--font);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .feat-desc {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        /* HOW IT WORKS */
+        .how-section {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        [data-theme="dark"] .how-section {
+            background: rgba(21, 29, 46, 0.5);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: calc(16.67% + 14px);
+            right: calc(16.67% + 14px);
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0.3;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .step-num-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+        }
+
+        .step-num {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-family: var(--font);
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px var(--primary-glow);
+            margin: 0 auto;
+        }
+
+        .step-title {
+            font-family: var(--font);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            font-size: 0.84rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* YouTube thumbnail */
+        .yt-section {
+            margin-top: 3.5rem;
+        }
+
+        .yt-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .yt-thumb-wrap {
+            position: relative;
+            max-width: 640px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .yt-thumb-wrap:hover {
+            transform: scale(1.025);
+            box-shadow: 0 28px 70px rgba(79, 110, 247, 0.22);
+        }
+
+        .yt-thumb-wrap img {
+            width: 100%;
+            display: block;
+        }
+
+        .yt-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .yt-thumb-wrap:hover .yt-play-btn {
+            background: #ff0000;
+            transform: translate(-50%, -50%) scale(1.13);
+        }
+
+        .yt-play-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+            margin-left: 5px;
+        }
+
+        .yt-caption {
+            text-align: center;
+            margin-top: 0.8rem;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .yt-caption a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .yt-caption a:hover {
+            text-decoration: underline;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.6rem;
+            transition: var(--tr);
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .t-stars {
+            color: #f59e0b;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .t-text {
+            font-size: 0.87rem;
+            color: var(--muted);
+            line-height: 1.65;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .t-author {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .t-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .t-name {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .t-role {
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 5rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .cta-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: var(--font);
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.8rem;
+        }
+
+        .cta-sub {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-white {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            background: white;
+            color: var(--primary);
+            font-family: var(--font);
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--tr);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-cta-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            color: var(--primary);
+        }
+
+        .btn-cta-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1.8rem;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--tr);
+        }
+
+        .btn-cta-outline:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-color: white;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 2.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: var(--surface);
+        }
+
+        .foot-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .foot-brand-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+        }
+
+        .foot-brand-name {
+            font-family: var(--font);
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .foot-copy {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .foot-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .foot-link {
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .foot-link:hover {
+            color: var(--primary);
+        }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* CHATBOT */
+        .chat-fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.55rem;
+            box-shadow: 0 6px 24px var(--primary-glow);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+            animation: fabFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes fabFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        .chat-fab:hover {
+            animation: none;
+            transform: scale(1.12) translateY(-3px);
+            box-shadow: 0 12px 36px var(--primary-glow);
+        }
+
+        .chat-fab.open {
+            animation: none;
+            transform: rotate(12deg) scale(1.06);
+        }
+
+        .chat-fab::before {
+            content: '';
+            position: absolute;
+            inset: -7px;
+            border: 2px solid var(--primary);
+            opacity: 0;
+            animation: pingRing 2.5s ease-out infinite 1.2s;
+        }
+
+        @keyframes pingRing {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.55);
+                opacity: 0;
+            }
+        }
+
+        .chat-notif {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #22c55e;
+            border: 2px solid var(--bg);
+            animation: dotPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes dotPop {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 6.5rem;
+            right: 2rem;
+            z-index: 998;
+            width: 360px;
+            max-height: 520px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.85) translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+            transform-origin: bottom right;
+        }
+
+        .chat-window.open {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* MODALS & OVERLAYS */
+        .email-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .email-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .email-modal {
+            background: var(--surface);
+            width: 90%;
+            max-width: 550px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: translateY(30px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .email-overlay.open .email-modal {
+            transform: translateY(0);
+        }
+
+        .email-modal-head {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .email-modal-title {
+            font-family: var(--font);
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .email-modal-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: var(--tr);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .email-modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .email-status {
+            font-size: 0.82rem;
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .email-status.success {
+            display: block;
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .email-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .chat-header {
+            padding: 1rem 1.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-hd-left {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .chat-bot-av {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .chat-bot-name {
+            font-family: var(--font);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .chat-bot-status {
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .chat-close-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 2px;
+            transition: color 0.2s;
+        }
+
+        .chat-close-btn:hover {
+            color: white;
+        }
+
+        .chat-msgs {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            min-height: 0;
+        }
+
+        .chat-msgs::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chat-msgs::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .msg {
+            max-width: 80%;
+            font-size: 0.83rem;
+            line-height: 1.5;
+            padding: 0.65rem 0.9rem;
+            border-radius: 14px;
+            animation: msgSlide 0.3s ease both;
+        }
+
+        @keyframes msgSlide {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .msg.bot {
+            background: var(--bg2);
+            color: var(--text);
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+        }
+
+        .msg.user {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-bottom-right-radius: 4px;
+            align-self: flex-end;
+        }
+
+        .typing {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            padding: 0.65rem 0.9rem;
+            background: var(--bg2);
+            border-radius: 14px;
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+            width: 56px;
+        }
+
+        .typing-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--muted);
+            animation: typBounce 1.2s ease-in-out infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typBounce {
+
+            0%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .chat-sugs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            padding: 0 1rem 0.5rem;
+        }
+
+        .chat-sug {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.72rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--tr);
+            white-space: nowrap;
+        }
+
+        .chat-sug:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .chat-in-row {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.8rem 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-in {
+            flex: 1;
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 0.55rem 0.9rem;
+            font-size: 0.83rem;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s;
+            font-family: var(--font-body);
+        }
+
+        .chat-in:focus {
+            border-color: var(--primary);
+        }
+
+        .chat-send {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        .chat-send:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 992px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .features-grid,
+            .steps-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .steps-grid::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                padding: 0.8rem 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 1.2rem 3rem;
+            }
+
+            section {
+                padding: 3rem 1.2rem;
+            }
+
+            .features-grid,
+            .steps-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-window {
+                width: calc(100vw - 2rem);
+                right: 1rem;
+            }
+        }
+
+        /* ===== FLYING RESUMES ANIMATION ===== */
+        .flying-resumes-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* ── GLOWING BACKGROUND BLOBS ── */
+        .glow-blob {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .blob-1 {
+            top: -100px;
+            right: -100px;
+            animation: floatBlob 20s infinite alternate;
+        }
+
+        .blob-2 {
+            bottom: -100px;
+            left: -100px;
+            animation: floatBlob 25s infinite alternate-reverse;
+        }
+
+        @keyframes floatBlob {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(50px, 50px) scale(1.1);
+            }
+        }
+
+        .fly-resume {
+            position: absolute;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.8rem 1.1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            min-width: 140px;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transform-style: preserve-3d;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+        }
+
+        .fly-resume::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 10%;
+            width: 80%;
+            height: 10px;
+            background: rgba(0, 0, 0, 0.1);
+            filter: blur(8px);
+            border-radius: 50%;
+            transform: translateZ(-20px);
+        }
+
+        .fly-resume .rl {
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border);
+        }
+
+        .fly-resume .rl.a {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 70%;
+        }
+
+        @keyframes flyAcross {
+            0% {
+                transform: translateX(-300px) translateZ(var(--tz, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotateZ(var(--rot)) scale(var(--sc));
+                opacity: 0;
+            }
+
+            10% {
+                opacity: var(--op);
+            }
+
+            90% {
+                opacity: var(--op);
+            }
+
+            100% {
+                transform: translateX(110vw) translateZ(calc(var(--tz, 0px) + 50px)) rotateX(calc(var(--rx, 0deg) + 15deg)) rotateY(calc(var(--ry, 0deg) + 10deg)) rotateZ(calc(var(--rot) + 10deg)) scale(var(--sc));
+                opacity: 0;
+            }
+        }
+
+        .fly-resume:nth-child(1) {
+            top: 12%;
+            --rot: -12deg;
+            --rx: 15deg;
+            --ry: 10deg;
+            --tz: 50px;
+            --sc: 1.2;
+            --op: 0.7;
+            animation: flyAcross 14s linear 0s infinite;
+        }
+
+        .fly-resume:nth-child(2) {
+            top: 38%;
+            --rot: 8deg;
+            --rx: -10deg;
+            --ry: -5deg;
+            --tz: -30px;
+            --sc: 0.9;
+            --op: 0.5;
+            animation: flyAcross 18s linear 3s infinite;
+        }
+
+        .fly-resume:nth-child(3) {
+            top: 65%;
+            --rot: -5deg;
+            --rx: 5deg;
+            --ry: 15deg;
+            --tz: 100px;
+            --sc: 1.3;
+            --op: 0.8;
+            animation: flyAcross 12s linear 6s infinite;
+        }
+
+        .fly-resume:nth-child(4) {
+            top: 85%;
+            --rot: 15deg;
+            --rx: -15deg;
+            --ry: 10deg;
+            --tz: 20px;
+            --sc: 1.1;
+            --op: 0.6;
+            animation: flyAcross 16s linear 9s infinite;
+        }
+
+        /* 3D TILT EFFECT CLASS */
+        .tilt-card {
+            transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .tilt-card:hover {
+            box-shadow: 0 25px 60px rgba(79, 110, 247, 0.25);
+        }
+
+        .tilt-inner {
+            transform: translateZ(30px);
+        }
+
+        .fly-resume:nth-child(5) {
+            top: 48%;
+            --rot: -3deg;
+            --sc: 1.05;
+            --op: 0.55;
+            animation: flyAcross 15s linear 8s infinite;
+        }
+
+        .fly-resume:nth-child(6) {
+            top: 22%;
+            --rot: 12deg;
+            --sc: 0.90;
+            --op: 0.40;
+            animation: flyAcross 25s linear 3s infinite;
+        }
+
+        .fly-resume:nth-child(7) {
+            top: 8%;
+            --rot: -9deg;
+            --sc: 0.95;
+            --op: 0.55;
+            animation: flyAcross 8s linear 9s infinite;
+        }
+
+        .fly-resume:nth-child(8) {
+            top: 62%;
+            --rot: 4deg;
+            --sc: 0.75;
+            --op: 0.50;
+            animation: flyAcross 12s linear 5.5s infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- FLYING RESUMES BACKGROUND LAYER -->
+    <div class="flying-resumes-layer" aria-hidden="true">
+        <div class="glow-blob blob-1"></div>
+        <div class="glow-blob blob-2"></div>
+        <div class="fly-resume">
+            <div class="rl a"></div>
+            <div class="rl b"></div>
+            <div class="rl c"></div>
+            <div class="rl d"></div>
+        </div>
+        <div class="fly-resume">
+            <div class="rl a"></div>
+            <div class="rl b"></div>
+            <div class="rl c"></div>
+        </div>
+        <div class="fly-resume">
+            <div class="rl a"></div>
+            <div class="rl b"></div>
+            <div class="rl c"></div>
+            <div class="rl d"></div>
+        </div>
+        <div class="fly-resume">
+            <div class="rl a"></div>
+            <div class="rl b"></div>
+        </div>
+        <div class="fly-resume">
+            <div class="rl a"></div>
+            <div class="rl b"></div>
+            <div class="rl c"></div>
+        </div>
+        <div class="fly-resume">
+            <div class="rl a"></div>
+            <div class="rl b"></div>
+            <div class="rl c"></div>
+            <div class="rl d"></div>
+        </div>
+        <div class="fly-resume">
+            <div class="rl a"></div>
+            <div class="rl b"></div>
+            <div class="rl c"></div>
+        </div>
+        <div class="fly-resume">
+            <div class="rl a"></div>
+            <div class="rl b"></div>
+            <div class="rl c"></div>
+            <div class="rl d"></div>
+        </div>
+    </div>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="/" class="nav-brand">
+            <div class="nav-icon"><i class="bi bi-cpu"></i></div>
+            <span class="nav-name">NeuralHire</span>
+        </a>
+        <div class="nav-links">
+            <a href="#features" class="nav-link" data-key="navFeatures">Features</a>
+            <a href="#how-it-works" class="nav-link" data-key="navHowItWorks">How It Works</a>
+            <button class="nav-link" onclick="document.getElementById('aboutModal').style.display='flex'"
+                style="background:none; border:none; cursor:pointer;" data-key="navAbout">About</button>
+        </div>
+        <div class="nav-right">
+            <!-- Google Translate Widget -->
+            <div id="google_translate_element"></div>
+
+            <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">
+                <i class="bi bi-moon-fill" id="themeIcon"></i>
+            </button>
+
+            {% if current_user.is_authenticated %}
+            <!-- Logged in: show username pill + Dashboard + Logout -->
+            <div class="nav-user-pill">
+                <div class="nav-user-av">{{ current_user.username[0].upper() }}</div>
+                {{ current_user.username }}
+            </div>
+            <a href="/screener" class="btn-nav-register"><i class="bi bi-speedometer2"></i> Screen Resumes 🚀</a>
+            <button class="theme-btn" onclick="openAiConfigModal()"
+                style="border-radius:8px; width:auto; padding:0 10px; font-size:0.75rem; border-color:#ff6b6b; color:#ff6b6b;"
+                title="Setup AI">
+                <i class="bi bi-gear-fill"></i> Setup AI
+            </button>
+            <a href="/logout" class="btn-nav-logout">Logout</a>
+            {% else %}
+            <!-- Not logged in: show Login + Register -->
+            <a href="/login" class="btn-nav-login">Login</a>
+            <a href="/register" class="btn-nav-register">Get Started Free</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-dots"></div>
+        <div class="hero-inner">
+            <div>
+                <div class="hero-label">
+                    <div class="hero-label-dot"></div>
+                    AI-Powered Hiring Platform
+                </div>
+                <h1 class="hero-title">
+                    Screen resumes smarter,<br>
+                    hire <span class="highlight">the best people</span>
+                </h1>
+                <p class="hero-desc">
+                    Upload your job description and hundreds of resumes. Our AI instantly scores, ranks, and highlights
+                    the top candidates — saving you hours every single day.
+                </p>
+                <div class="hero-actions">
+                    {% if current_user.is_authenticated %}
+                    <a href="/screener" class="btn-primary-hero">
+                        <i class="bi bi-speedometer2"></i> Start Screening 🚀
+                    </a>
+                    {% else %}
+                    <a href="/register" class="btn-primary-hero">
+                        <i class="bi bi-rocket-takeoff"></i> Start Screening Free
+                    </a>
+                    {% endif %}
+                    <a href="#how-it-works" class="btn-secondary-hero">
+                        <i class="bi bi-play-circle"></i> See How It Works
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="value">10×</div>
+                        <div class="label">Faster screening</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="value">98%</div>
+                        <div class="label">Match accuracy</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="value">500+</div>
+                        <div class="label">Resumes per batch</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="float-resume fr-main tilt-card">
+                    <div class="tilt-inner">
+                        <div class="score-badge">⭐ 95% Match</div>
+                        <div class="resume-header">
+                            <div class="fr-avatar">S</div>
+                            <div>
+                                <div class="fr-name">Sarah Johnson</div>
+                                <div class="fr-role">Senior Software Engineer</div>
+                            </div>
+                        </div>
+                        <div class="fr-line accent"></div>
+                        <div class="fr-line med"></div>
+                        <div class="fr-line short"></div>
+                        <div class="fr-line med"></div>
+                        <div class="fr-line short"></div>
+                        <div class="fr-tags">
+                            <div class="fr-tag">React</div>
+                            <div class="fr-tag">Python</div>
+                            <div class="fr-tag">AWS</div>
+                            <div class="fr-tag">5 yrs exp</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="float-resume fr-small fr-top-left">
+                    <div class="fs-header">
+                        <div class="fs-av">👨‍💻</div>
+                        <div>
+                            <div class="fs-name">Alex Chen</div>
+                            <div class="fs-role">Frontend Dev</div>
+                        </div>
+                    </div>
+                    <div class="score-row"><span class="score-pct" style="color:#f97316">82%</span>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width:82%;background:#f97316;"></div>
+                        </div><span style="font-size:0.6rem;color:var(--muted)">Match</span>
+                    </div>
+                </div>
+                <div class="float-resume fr-small fr-top-right">
+                    <div class="fs-header">
+                        <div class="fs-av">👩‍💼</div>
+                        <div>
+                            <div class="fs-name">Priya Sharma</div>
+                            <div class="fs-role">Data Analyst</div>
+                        </div>
+                    </div>
+                    <div class="score-row"><span class="score-pct" style="color:#22c55e">91%</span>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width:91%;background:#22c55e;"></div>
+                        </div><span style="font-size:0.6rem;color:var(--muted)">Match</span>
+                    </div>
+                </div>
+                <div class="float-resume fr-small fr-bot-left">
+                    <div class="fs-header">
+                        <div class="fs-av">🧑‍🔬</div>
+                        <div>
+                            <div class="fs-name">Michael Park</div>
+                            <div class="fs-role">ML Engineer</div>
+                        </div>
+                    </div>
+                    <div class="score-row"><span class="score-pct" style="color:#6b85ff">74%</span>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width:74%;background:#6b85ff;"></div>
+                        </div><span style="font-size:0.6rem;color:var(--muted)">Match</span>
+                    </div>
+                </div>
+                <div class="float-resume fr-small fr-bot-right">
+                    <div class="fs-header">
+                        <div class="fs-av">👩‍🎨</div>
+                        <div>
+                            <div class="fs-name">Emma Wilson</div>
+                            <div class="fs-role">UX Designer</div>
+                        </div>
+                    </div>
+                    <div class="score-row"><span class="score-pct" style="color:#ec4899">67%</span>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width:67%;background:#ec4899;"></div>
+                        </div><span style="font-size:0.6rem;color:var(--muted)">Match</span>
+                    </div>
+                </div>
+                <div class="ai-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+        <div class="section-inner">
+            <div class="reveal">
+                <div class="section-tag">Core Features</div>
+                <h2 class="section-title">Everything you need to hire faster</h2>
+                <p class="section-sub">A complete AI screening toolkit built for modern hiring teams — no technical
+                    knowledge needed.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal reveal-delay-1 tilt-card">
+                    <div class="tilt-inner">
+                        <div class="feat-icon blue"><i class="bi bi-lightning-charge-fill"></i></div>
+                        <div class="feat-title">Instant AI Scoring</div>
+                        <div class="feat-desc">Get precise match percentages for every resume, automatically ranked
+                            against
+                            your job requirements in seconds.</div>
+                    </div>
+                </div>
+                <div class="feature-card reveal reveal-delay-2 tilt-card">
+                    <div class="tilt-inner">
+                        <div class="feat-icon purple"><i class="bi bi-files"></i></div>
+                        <div class="feat-title">Batch Processing</div>
+                        <div class="feat-desc">Upload hundreds of resumes at once. Process PDF, Word, and image files
+                            simultaneously with no slowdown.</div>
+                    </div>
+                </div>
+                <div class="feature-card reveal reveal-delay-3 tilt-card">
+                    <div class="tilt-inner">
+                        <div class="feat-icon green"><i class="bi bi-check2-circle"></i></div>
+                        <div class="feat-title">Smart Skill Extraction</div>
+                        <div class="feat-desc">AI automatically pulls out key skills, experience, education, and contact
+                            details from any resume format.</div>
+                    </div>
+                </div>
+                <div class="feature-card reveal reveal-delay-1 tilt-card">
+                    <div class="tilt-inner">
+                        <div class="feat-icon orange"><i class="bi bi-globe"></i></div>
+                        <div class="feat-title">Multi-Language Support</div>
+                        <div class="feat-desc">Screen resumes in English, Hindi, Malayalam, Tamil, and Arabic — great
+                            for
+                            global hiring teams.</div>
+                    </div>
+                </div>
+                <div class="feature-card reveal reveal-delay-2 tilt-card">
+                    <div class="tilt-inner">
+                        <div class="feat-icon cyan"><i class="bi bi-bar-chart-line"></i></div>
+                        <div class="feat-title">Export Results</div>
+                        <div class="feat-desc">Download ranked results as CSV or PDF reports to easily share shortlists
+                            with
+                            your team.</div>
+                    </div>
+                </div>
+                <div class="feature-card reveal reveal-delay-3 tilt-card">
+                    <div class="tilt-inner">
+                        <div class="feat-icon pink"><i class="bi bi-chat-dots"></i></div>
+                        <div class="feat-title">AI Assistant</div>
+                        <div class="feat-desc">Ask questions about your results in real time using the built-in AI
+                            chatbot.
+                            No extra tools needed.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="how-section">
+        <div class="section-inner">
+            <div class="reveal" style="text-align:center;">
+                <div class="section-tag">How It Works</div>
+                <h2 class="section-title">Three simple steps</h2>
+                <p class="section-sub" style="margin:0 auto;">From job description to ranked shortlist in under 60
+                    seconds.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card reveal reveal-delay-1">
+                    <div class="step-num-wrap">
+                        <div class="step-num">1</div>
+                    </div>
+                    <div class="step-title">Paste Your Job Description</div>
+                    <div class="step-desc">Enter the role, required skills, and experience level. Our AI reads and
+                        understands your criteria instantly.</div>
+                </div>
+                <div class="step-card reveal reveal-delay-2">
+                    <div class="step-num-wrap">
+                        <div class="step-num">2</div>
+                    </div>
+                    <div class="step-title">Upload Resume Files</div>
+                    <div class="step-desc">Drag and drop any number of resume files. We support PDF, Word documents, and
+                        image formats.</div>
+                </div>
+                <div class="step-card reveal reveal-delay-3">
+                    <div class="step-num-wrap">
+                        <div class="step-num">3</div>
+                    </div>
+                    <div class="step-title">Get Ranked Results</div>
+                    <div class="step-desc">Instantly see candidates ranked by AI match score with skill breakdowns and
+                        exportable reports.</div>
+                </div>
+            </div>
+
+            <!-- YouTube Thumbnail (static, click to open) -->
+            <div class="yt-section reveal">
+                <div class="yt-label">📺 Watch — How to write a great resume</div>
+                <div class="yt-thumb-wrap"
+                    onclick="window.open('https://youtu.be/Tt08KmFfIYQ?si=TF0qeN9FGIv__50p','_blank')">
+                    <img src="https://img.youtube.com/vi/Tt08KmFfIYQ/maxresdefault.jpg"
+                        onerror="this.src='https://img.youtube.com/vi/Tt08KmFfIYQ/hqdefault.jpg'"
+                        alt="Resume tips video thumbnail">
+                    <div class="yt-play-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg>
+                    </div>
+                </div>
+                <p class="yt-caption">Expert tips on crafting a standout resume. &nbsp;<a
+                        href="https://youtu.be/Tt08KmFfIYQ?si=TF0qeN9FGIv__50p" target="_blank" rel="noopener">Watch on
+                        YouTube →</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="section-inner">
+            <div class="reveal" style="text-align:center;">
+                <div class="section-tag">What People Say</div>
+                <h2 class="section-title">Trusted by hiring teams</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal reveal-delay-1">
+                    <div class="t-stars">★★★★★</div>
+                    <div class="t-text">"This tool cut our resume review time by 80%. We now shortlist 20 candidates in
+                        the time it used to take to review 5."</div>
+                    <div class="t-author">
+                        <div class="t-avatar">R</div>
+                        <div>
+                            <div class="t-name">Rahul Mehta</div>
+                            <div class="t-role">HR Director, TechCorp</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-2">
+                    <div class="t-stars">★★★★★</div>
+                    <div class="t-text">"The match accuracy is incredible. It picks up skills even when the resume uses
+                        different terminology. Very impressive AI."</div>
+                    <div class="t-author">
+                        <div class="t-avatar">S</div>
+                        <div>
+                            <div class="t-name">Sara Kim</div>
+                            <div class="t-role">Talent Acquisition, FinApp</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-3">
+                    <div class="t-stars">★★★★☆</div>
+                    <div class="t-text">"Super easy to use. I uploaded 200 resumes and had a ranked list ready to review
+                        in under 2 minutes. Game changer for our team."</div>
+                    <div class="t-author">
+                        <div class="t-avatar">J</div>
+                        <div>
+                            <div class="t-name">James O'Brien</div>
+                            <div class="t-role">Hiring Manager, StartupCo</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-inner">
+            <h2 class="cta-title">Ready to hire smarter?</h2>
+            <p class="cta-sub">Join thousands of hiring teams who save hours every week with AI-powered screening.</p>
+            <div class="cta-actions">
+                {% if current_user.is_authenticated %}
+                <a href="/screener" class="btn-cta-white"><i class="bi bi-rocket-takeoff"></i> Screen Resumes 🚀</a>
+                <a href="/logout" class="btn-cta-outline"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                {% else %}
+                <a href="/register" class="btn-cta-white"><i class="bi bi-rocket-takeoff"></i> Start for Free</a>
+                <a href="/login" class="btn-cta-outline"><i class="bi bi-box-arrow-in-right"></i> Sign In</a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="/" class="foot-brand">
+            <div class="foot-brand-icon"><i class="bi bi-cpu"></i></div>
+            <span class="foot-brand-name">NeuralHire AI</span>
+        </a>
+        <div class="foot-copy">© 2025 NeuralHire. All rights reserved.</div>
+        <div class="foot-links">
+            <a href="#" class="foot-link">Privacy</a>
+            <a href="#" class="foot-link">Terms</a>
+            <a href="/login" class="foot-link">App</a>
+        </div>
+    </footer>
+
+    <!-- ════════════════════════════════════
+         ABOUT FOUNDERS MODAL
+    ════════════════════════════════════ -->
+    <div class="modal-backdrop" id="aboutModal"
+        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center; backdrop-filter:blur(4px);"
+        onclick="if(event.target===this) document.getElementById('aboutModal').style.display='none'">
+        <div class="modal-box"
+            style="background:var(--surface); width:90%; max-width:700px; border-radius:16px; overflow:hidden; box-shadow:var(--shadow-lg); animation:fadeUp 0.3s ease;">
+            <div
+                style="background:linear-gradient(135deg, var(--primary), var(--secondary)); padding: 1.5rem 2rem; display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="color:white; margin:0; font-family:var(--font); font-weight:700; font-size:1.2rem;"><i
+                        class="bi bi-info-circle-fill"></i> About The Founders</h3>
+                <button onclick="document.getElementById('aboutModal').style.display='none'"
+                    style="background:rgba(255,255,255,0.2); border:none; width:32px; height:32px; border-radius:50%; color:white; cursor:pointer; display:flex; align-items:center; justify-content:center;"><i
+                        class="bi bi-x-lg"></i></button>
+            </div>
+            <div style="padding: 2rem; color:var(--text);">
+                <p
+                    style="text-align:center; font-size:0.95rem; line-height:1.6; color:var(--muted); margin-bottom:2rem; max-width:500px; margin-left:auto; margin-right:auto;">
+                    NeuralHire AI is an innovative final year project developed by passionate Computer Science &
+                    Engineering (CSE) students. Our goal is to revolutionize the hiring process using state-of-the-art
+                    Artificial Intelligence.
+                </p>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem;">
+                    <!-- Founder 1 -->
+                    <div class="tilt-card"
+                        style="background:var(--bg2); padding:1.2rem; border-radius:12px; border:1px solid var(--border); transition:var(--tr);">
+                        <div class="tilt-inner">
+                            <div
+                                style="font-family:var(--font); font-weight:700; font-size:1.05rem; margin-bottom:0.2rem; color:var(--text);">
+                                Alan George Joshy</div>
+                            <div
+                                style="font-size:0.75rem; color:var(--primary); font-weight:600; margin-bottom:0.8rem; text-transform:uppercase; letter-spacing:0.05em;">
+                                Final Year CSE Student</div>
+                            <div
+                                style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; color:var(--muted);">
+                                <i class="bi bi-telephone-fill" style="color:var(--text);"></i> 9207351860
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Founder 2 -->
+                    <div class="tilt-card"
+                        style="background:var(--bg2); padding:1.2rem; border-radius:12px; border:1px solid var(--border); transition:var(--tr);">
+                        <div class="tilt-inner">
+                            <div
+                                style="font-family:var(--font); font-weight:700; font-size:1.05rem; margin-bottom:0.2rem; color:var(--text);">
+                                Alan Jose</div>
+                            <div
+                                style="font-size:0.75rem; color:var(--primary); font-weight:600; margin-bottom:0.8rem; text-transform:uppercase; letter-spacing:0.05em;">
+                                Final Year CSE Student</div>
+                            <div
+                                style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; color:var(--muted);">
+                                <i class="bi bi-telephone-fill" style="color:var(--text);"></i> 8301047956
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Founder 3 -->
+                    <div class="tilt-card"
+                        style="background:var(--bg2); padding:1.2rem; border-radius:12px; border:1px solid var(--border); transition:var(--tr);">
+                        <div class="tilt-inner">
+                            <div
+                                style="font-family:var(--font); font-weight:700; font-size:1.05rem; margin-bottom:0.2rem; color:var(--text);">
+                                Alan P S</div>
+                            <div
+                                style="font-size:0.75rem; color:var(--primary); font-weight:600; margin-bottom:0.8rem; text-transform:uppercase; letter-spacing:0.05em;">
+                                Final Year CSE Student</div>
+                            <div
+                                style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; color:var(--muted);">
+                                <i class="bi bi-telephone-fill" style="color:var(--text);"></i> +91 7510693279
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Founder 4 -->
+                    <div class="tilt-card"
+                        style="background:var(--bg2); padding:1.2rem; border-radius:12px; border:1px solid var(--border); transition:var(--tr);">
+                        <div class="tilt-inner">
+                            <div
+                                style="font-family:var(--font); font-weight:700; font-size:1.05rem; margin-bottom:0.2rem; color:var(--text);">
+                                Adithyan Jaimon</div>
+                            <div
+                                style="font-size:0.75rem; color:var(--primary); font-weight:600; margin-bottom:0.8rem; text-transform:uppercase; letter-spacing:0.05em;">
+                                Final Year CSE Student</div>
+                            <div
+                                style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; color:var(--muted);">
+                                <i class="bi bi-telephone-fill" style="color:var(--text);"></i> +91 9946015984
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHATBOT FAB -->
+    <button class="chat-fab" id="chatFab" onclick="toggleChat()" title="Chat with AI Assistant" style="display: flex; align-items: center; justify-content: center; padding: 0;">
+        <img src="/static/images/bot_icon.png" alt="Bot" style="width: 44px; height: 44px; object-fit: contain;">
+        <span class="chat-notif" id="chatNotif"></span>
+    </button>
+
+    <!-- CHAT WINDOW -->
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-hd-left">
+                <div class="chat-bot-av" style="background: transparent;"><img src="/static/images/bot_icon.png" alt="Bot" style="width: 30px; height: 30px; object-fit: contain;"></div>
+                <div>
+                    <div class="chat-bot-name">ScreenerBot</div>
+                    <div class="chat-bot-status">● Online — AI Assistant</div>
+                </div>
+            </div>
+            <button class="chat-close-btn" onclick="toggleChat()"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="chat-sugs" id="chatSugs">
+            <span class="chat-sug" onclick="sendSug(this)">How does it work?</span>
+            <span class="chat-sug" onclick="sendSug(this)">What file types?</span>
+            <span class="chat-sug" onclick="sendSug(this)">How accurate is the AI?</span>
+            <span class="chat-sug" onclick="sendSug(this)">Is it free?</span>
+        </div>
+        <div class="chat-in-row">
+            <input type="text" class="chat-in" id="chatIn" placeholder="Ask me anything..."
+                onkeydown="if(event.key==='Enter')sendChat()">
+            <button class="chat-send" onclick="sendChat()"><i class="bi bi-send-fill"></i></button>
+        </div>
+    </div>
+
+    <!-- ── AI CONFIG MODAL ── -->
+    <div class="email-overlay" id="aiConfigOverlay"
+        onclick="if(event.target===this)document.getElementById('aiConfigOverlay').classList.remove('open')">
+        <div class="email-modal" style="max-width: 500px; transform:translateY(0);">
+            <div class="email-modal-head" style="background: linear-gradient(135deg, #4f6ef7, #7c3aed);">
+                <div class="email-modal-title"><i class="bi bi-stars"></i> Groq AI Setup (Free)</div>
+                <button class="email-modal-close"
+                    onclick="document.getElementById('aiConfigOverlay').classList.remove('open')"><i
+                        class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="email-modal-body" style="padding: 1.5rem;">
+                <div id="aiConfigStatus" class="email-status"></div>
+
+                <div
+                    style="background: var(--bg); border: 1.5px solid #ff6b6b; border-radius: 12px; padding: 1.2rem; margin-bottom: 0.5rem;">
+                    <div style="font-size: 0.9rem; font-weight: 700; color: #ff6b6b; margin-bottom: 0.6rem;">
+                        <i class="bi bi-stars"></i> Groq API (Free Alternative)
+                    </div>
+                    <p style="font-size: 0.82rem; color: var(--text); line-height: 1.6; margin-bottom: 1rem;">
+                        Get a high-speed, <strong>free</strong> API key from the <a href="https://console.groq.com/keys"
+                            target="_blank" style="color:#ff6b6b; font-weight:600;">Groq Cloud Console</a>.
+                    </p>
+                    <div class="chat-in-row" style="padding: 0; border: none; margin-bottom: 1rem;">
+                        <input type="password" id="groqApiKey" placeholder="Paste Groq gsk_... key here"
+                            class="chat-in">
+                    </div>
+                    <button onclick="saveAiConfig('GROQ')" class="chat-send"
+                        style="width: 100%; border-radius: 10px; background: linear-gradient(135deg, #ff6b6b, #ee5253);">
+                        Save Groq Key
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* AI CONFIG */
+        function openAiConfigModal() { document.getElementById('aiConfigOverlay').classList.add('open'); }
+
+        async function saveAiConfig(type) {
+            const key = document.getElementById('groqApiKey').value.trim();
+            const status = document.getElementById('aiConfigStatus');
+            if (!key) { status.textContent = '❌ Please enter an API key.'; status.className = 'email-status error'; return; }
+            try {
+                const res = await fetch('/api/save-config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type: type, value: key })
+                });
+                if (res.ok) {
+                    status.textContent = `✅ Configuration saved!`; status.className = 'email-status success';
+                    setTimeout(() => document.getElementById('aiConfigOverlay').classList.remove('open'), 1500);
+                } else { throw new Error("Save error"); }
+            } catch (err) { status.textContent = '❌ Error saving key.'; status.className = 'email-status error'; }
+        }
+
+        /* THEME */
+        function toggleTheme() {
+            const html = document.documentElement;
+            const dark = html.getAttribute('data-theme') === 'dark';
+            html.setAttribute('data-theme', dark ? 'light' : 'dark');
+            document.getElementById('themeIcon').className = dark ? 'bi bi-moon-fill' : 'bi bi-sun-fill';
+            localStorage.setItem('theme', dark ? 'light' : 'dark');
+        }
+        (function initTheme() {
+            const saved = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', saved);
+            document.getElementById('themeIcon').className = saved === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
+        })();
+
+        /* LANGUAGE SWITCHER — Google Translate Widget */
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,ml,ta,ar,fr,es,de,zh-CN',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        /* SCROLL REVEAL */
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        /* CHATBOT */
+        let chatOpen = false;
+        const botReplies = {
+            "how does it work": "Easy! Paste your job description, upload resumes (PDF, DOCX, or image), and our AI scores & ranks every candidate by match %. Takes under 60 seconds! 🚀",
+            "what file types": "We support PDF, DOCX, PNG, JPG, and JPEG. You can upload 500+ resumes in a single batch. 📄",
+            "how accurate": "Our semantic AI achieves ~98% accuracy — it understands meaning, not just keywords. 'ML engineer' in a resume matches 'machine learning' in your job description! 🎯",
+            "is it free": "Yes, you can get started for free! Create an account and start screening immediately. Click 'Get Started Free' above. ✨",
+            "view details": "After processing resumes, click any candidate card to open a detailed view — it shows their score, matched skills, experience, and contact info. 📋",
+            "default": "Great question! I'm ScreenerBot 🤖 — ask me about how the tool works, file types, AI accuracy, or pricing. Or click 'Get Started Free' to dive right in!"
+        };
+
+        function toggleChat() {
+            chatOpen = !chatOpen;
+            document.getElementById('chatWindow').classList.toggle('open', chatOpen);
+            document.getElementById('chatFab').classList.toggle('open', chatOpen);
+            if (chatOpen) {
+                const notif = document.getElementById('chatNotif');
+                if (notif) notif.remove();
+                if (!document.getElementById('chatMsgs').children.length) {
+                    setTimeout(() => addBot("👋 Hi there! I'm ScreenerBot. How can I help you today?"), 400);
+                }
+            }
+        }
+
+        function addBot(text) {
+            const msgs = document.getElementById('chatMsgs');
+            const t = document.createElement('div');
+            t.className = 'typing';
+            t.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            msgs.appendChild(t); msgs.scrollTop = msgs.scrollHeight;
+            setTimeout(() => {
+                t.remove();
+                const m = document.createElement('div');
+                m.className = 'msg bot'; m.textContent = text;
+                msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight;
+            }, 850);
+        }
+
+        function addUser(text) {
+            const msgs = document.getElementById('chatMsgs');
+            const m = document.createElement('div');
+            m.className = 'msg user'; m.textContent = text;
+            msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        // Bot typing animation with real backend call
+        async function fetchBotReply(text) {
+            const msgs = document.getElementById('chatMsgs');
+
+            // Add typing indicator
+            const t = document.createElement('div');
+            t.className = 'typing';
+            t.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            msgs.appendChild(t);
+            msgs.scrollTop = msgs.scrollHeight;
+
+            try {
+                // Check if running via file:// protocol
+                if (window.location.protocol === 'file:') {
+                    throw new Error("LocalFileError");
+                }
+
+                const res = await fetch('/api/chatbot', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+
+                t.remove(); // Remove typing indicator
+
+                if (!res.ok) {
+                    const errorData = await res.json().catch(() => ({}));
+                    throw new Error(errorData.error || `Server responded with status ${res.status}`);
+                }
+
+                const data = await res.json();
+                let reply = data.reply || "Sorry, I received an empty response from my brain.";
+
+                const m = document.createElement('div');
+                m.className = 'msg bot';
+                m.textContent = reply;
+                msgs.appendChild(m);
+                msgs.scrollTop = msgs.scrollHeight;
+            } catch (err) {
+                t.remove();
+                const m = document.createElement('div');
+                m.className = 'msg bot';
+
+                if (err.message === "LocalFileError") {
+                    m.innerHTML = "<strong>Error:</strong> You are opening this HTML file directly. Please start the Flask server and visit <code>http://127.0.0.1:5000</code> to use the AI chatbot.";
+                } else if (err.name === 'TypeError' && err.message.includes('fetch')) {
+                    m.innerHTML = "<strong>Network Error:</strong> Cannot reach the server. Make sure your Flask app is running on port 5000.";
+                } else {
+                    m.innerHTML = "<strong>AI Error:</strong> " + err.message;
+                }
+
+                msgs.appendChild(m);
+                msgs.scrollTop = msgs.scrollHeight;
+            }
+        }
+
+        // Changed send logic to use async fetch
+        function sendChat() {
+            const inp = document.getElementById('chatIn');
+            const text = inp.value.trim();
+            if (!text) return;
+            inp.value = '';
+            addUser(text);
+            document.getElementById('chatSugs').style.display = 'none';
+            fetchBotReply(text);
+        }
+
+        function sendSug(el) {
+            addUser(el.textContent);
+            document.getElementById('chatSugs').style.display = 'none';
+            fetchBotReply(el.textContent);
+        }
+
+        /* ── 3D TILT LOGIC ── */
+        function initTilt() {
+            const cards = document.querySelectorAll('.tilt-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const xc = rect.width / 2;
+                    const yc = rect.height / 2;
+                    const dx = x - xc;
+                    const dy = y - yc;
+                    card.style.transform = `rotateY(${dx / 10}deg) rotateX(${-dy / 10}deg)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+                });
+            });
+        }
+        document.addEventListener('DOMContentLoaded', initTilt);
+    </script>
+</body>
+
+</html>
