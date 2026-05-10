@@ -9,6 +9,9 @@ venv/
 pip-wheel-metadata/
 .idea/
 
+# Environment variables
+.env
+
 # Node
 node_modules/
 npm-debug.log
